@@ -49,7 +49,7 @@ export const buscarLorcana = async (nombre, { senal } = {}) => {
     nombre: [c.name, c.version].filter(Boolean).join(' - '),
     expansion: c.set?.name ?? '',
     anio: anioDe(c.released_at),
-    numero: c.set?.code && c.collector_number ? `${c.collector_number} · set ${c.set.code}` : String(c.collector_number ?? ''),
+    numero: c.set?.code && c.collector_number ? `${c.collector_number} (set ${c.set.code})` : String(c.collector_number ?? ''),
     rareza: formatearRareza(c.rarity),
     variedad: '',
     imagen: c.image_uris?.digital?.small ?? c.image_uris?.digital?.normal ?? null,

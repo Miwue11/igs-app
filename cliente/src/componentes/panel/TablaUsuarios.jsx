@@ -21,7 +21,7 @@ function InterruptorActivo({ usuario, esYo, alCambiar }) {
       <input type="checkbox" role="switch" checked={activo} disabled={esYo} onChange={() => alCambiar(usuario, !activo)} />
       <span className="interruptor-pista" aria-hidden="true" />
       <span>{activo ? 'Activa' : 'Desactivada'}</span>
-      <span className="solo-lectores"> · cuenta de {usuario.nombre}</span>
+      <span className="solo-lectores">, cuenta de {usuario.nombre}</span>
     </label>
   );
 }

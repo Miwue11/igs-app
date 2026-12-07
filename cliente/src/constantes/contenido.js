@@ -8,8 +8,8 @@ export const PASOS_PROCESO = Object.freeze([
 
 /** Datos de contacto de ejemplo (IGS es ficticia: el dominio .example y el teléfono 900 000 000 no existen). */
 export const DATOS_CONTACTO = Object.freeze([
-  { titulo: 'Dirección de envíos', valor: 'IGS · Recepción\nCalle del Ejemplo 1\n29000 Málaga' },
-  { titulo: 'Horario', valor: 'Lunes a viernes\n9:00 – 18:00' },
+  { titulo: 'Dirección de envíos', valor: 'IGS Recepción\nCalle del Ejemplo 1\n29000 Málaga' },
+  { titulo: 'Horario', valor: 'Lunes a viernes\nDe 9:00 a 18:00' },
   { titulo: 'Email', valor: 'hola@igs.example', enlace: 'mailto:hola@igs.example' },
   { titulo: 'Teléfono', valor: '+34 900 000 000', enlace: 'tel:+34900000000' },
 ]);
@@ -49,7 +49,7 @@ export const PREGUNTAS_FRECUENTES = Object.freeze([
   },
 ]);
 
-export const TEXTO_PIE = '© 2026 IGS · Iberian Grading Services — empresa ficticia, proyecto académico';
+export const TEXTO_PIE = '© 2026 IGS Iberian Grading Services. Empresa ficticia, proyecto académico.';
 
 /** Servicios que se resumen en la página de inicio. */
 export const SERVICIOS_PORTADA = Object.freeze(['STD', 'EXP', 'PRE']);

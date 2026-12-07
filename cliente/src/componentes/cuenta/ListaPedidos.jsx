@@ -24,7 +24,7 @@ function ResultadoArticulo({ articulo }) {
   return <span className="apagado">{ETIQUETAS_ESTADO_ARTICULO[articulo.estado]}</span>;
 }
 
-const descripcion = (a) => [a.expansion, a.anio, a.numero].filter(Boolean).join(' · ');
+const descripcion = (a) => [a.expansion, a.anio, a.numero].filter(Boolean).join(', ');
 
 /** Detalle desplegable con lo que declaró el cliente y el resultado de cada artículo. */
 function DetalleArticulos({ pedido }) {
@@ -38,8 +38,8 @@ function DetalleArticulos({ pedido }) {
           <li key={i}>
             <span>
               <strong>{a.nombre}</strong>
-              {descripcion(a) && ` · ${descripcion(a)}`}
-              {' · '}declarado {formatoPrecio(a.valorDeclarado)}
+              {descripcion(a) && `, ${descripcion(a)}`}
+              {', '}declarado {formatoPrecio(a.valorDeclarado)}
             </span>
             <ResultadoArticulo articulo={a} />
           </li>
@@ -66,16 +66,16 @@ function Desglose({ pedido }) {
 function HojaEnvio({ pedido }) {
   return createPortal(
     <div className="hoja-envio">
-      <h1>Hoja de envío · IGS</h1>
+      <h1>Hoja de envío IGS</h1>
       <p className="hoja-envio-codigo">{pedido.codigo}</p>
-      <p><strong>Servicio:</strong> {pedido.servicio.nombre} · {plural(pedido.unidades, 'artículo')}</p>
+      <p><strong>Servicio:</strong> {pedido.servicio.nombre}, {plural(pedido.unidades, 'artículo')}</p>
       <p><strong>Enviar a:</strong><br />{DIRECCION_ENVIOS.split('\n').map((l) => <span key={l}>{l}<br /></span>)}</p>
       <table>
         <thead><tr><th>#</th><th>Artículo</th><th>Valor declarado</th></tr></thead>
         <tbody>
           {pedido.articulos.map((a, i) => (
             // eslint-disable-next-line react/no-array-index-key
-            <tr key={i}><td>{i + 1}</td><td>{a.nombre}{descripcion(a) && ` · ${descripcion(a)}`}</td><td>{formatoPrecio(a.valorDeclarado)}</td></tr>
+            <tr key={i}><td>{i + 1}</td><td>{a.nombre}{descripcion(a) && `, ${descripcion(a)}`}</td><td>{formatoPrecio(a.valorDeclarado)}</td></tr>
           ))}
         </tbody>
       </table>

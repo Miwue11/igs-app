@@ -63,10 +63,8 @@ export function VisorSlab3D({ frontal, trasera, textoFrontal, textoTrasera, vari
         </div>
       </div>
       <figcaption className="visor3d-pie">
-        <span id={idAyuda} className="visor3d-ayuda">
-          <span className="visor3d-ayuda-raton">Arrástralo para girarlo · doble clic para darle la vuelta</span>
-          <span className="visor3d-ayuda-tactil">Desliza para girarlo · pellizca para acercarlo</span>
-          <span className="solo-lectores">. Con el teclado: flechas para girar, V para dar la vuelta, + y − para el zoom, 0 para restablecer.</span>
+        <span id={idAyuda} className="solo-lectores">
+          Arrástralo para girarlo y haz doble clic para darle la vuelta. Con el teclado: flechas para girar, V para dar la vuelta, + y − para el zoom, 0 para restablecer.
         </span>
         <span className="solo-lectores" aria-live="polite">{TEXTO_CARA[cara]}</span>
         <ControlesVisor zoom={zoom} {...acciones} />

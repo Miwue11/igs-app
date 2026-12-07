@@ -11,7 +11,7 @@ import { PaginaLegal } from '../paginas/PaginaLegal.jsx';
 
 /**
  * Qué página se pinta en cada ruta, con qué plantilla y quién puede entrar.
- * roles: null = pública · [] = cualquier usuario con sesión · [roles] = solo esos roles.
+ * roles: null = pública; [] = cualquier usuario con sesión; [roles] = solo esos roles.
  */
 export const TABLA_RUTAS = Object.freeze([
   { ruta: RUTAS.INICIO, Pagina: PaginaInicio, plantilla: 'publica', roles: null },

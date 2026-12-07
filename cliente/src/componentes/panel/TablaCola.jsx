@@ -36,7 +36,7 @@ function DetallePedido({ pedido }) {
             // eslint-disable-next-line react/no-array-index-key
             <li key={i}>
               <strong>{a.nombre}</strong>
-              <span className="pequeno">{[a.expansion, a.anio, a.numero].filter(Boolean).join(' · ')} · declarado {formatoPrecio(a.valorDeclarado)}</span>
+              <span className="pequeno">{[a.expansion, a.anio, a.numero].filter(Boolean).join(', ')}, declarado {formatoPrecio(a.valorDeclarado)}</span>
               <span className={`pastilla pastilla--articulo-${a.estado}`}>{a.idCertificado ?? ETIQUETAS_ESTADO_ARTICULO[a.estado]}</span>
             </li>
           ))}

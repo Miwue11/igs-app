@@ -30,6 +30,12 @@ color de estado (verde, error) se usa como decoración.
 - Cifras con `tabular-nums` en precios, tablas y subnotas para que no bailen.
 - Titulares con `text-wrap: balance`; párrafos con `text-wrap: pretty`.
 
+## Textos
+
+- Sin el punto medio «·» ni rayas «—» como separadores: listas con comas, títulos de pestaña con « | ».
+- Sin antetítulos encima de los titulares y sin textos de ayuda bajo las imágenes.
+- Sin glifos (✓, →) en lugar de iconos: los iconos son SVG de trazo.
+
 ## Espacio y superficies
 
 - Secciones a 88 px (48 px en móvil). Más aire encima de un titular que debajo.
@@ -67,6 +73,7 @@ Basado en los principios de Emil Kowalski:
 `componentes/visor3d/VisorSlab3D.jsx` monta las dos fotos del slab (delante y detrás) en una caja
 CSS 3D con grosor y cantos de plástico. Sin librerías: `transform-style: preserve-3d`.
 
+- No lleva texto de ayuda visible; las instrucciones van solo para lectores de pantalla.
 - Se gira arrastrando con el ratón o el dedo (con inercia), se voltea con doble clic o con el
   botón, y se acerca con pellizco, Ctrl + rueda o los botones + y −.
 - Teclado: flechas para girar, V para dar la vuelta, + y − para el zoom, 0 para restablecer.
