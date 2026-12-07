@@ -75,31 +75,6 @@
 
 .etiqueta-vacio .etiqueta-grado { color: var(--gris-texto); background: var(--gris-hueco); }
 
-/* Foto del slab de ejemplo en la portada (PNG/WebP con fondo transparente) */
-.losa-foto { display: block; position: relative; width: 340px; max-width: 100%; filter: drop-shadow(0 20px 36px rgba(0, 0, 0, .45)); }
-.losa-foto img { width: 100%; height: auto; }
-/* Entrada única de la portada: los dos slabs suben y se enfocan, la trasera un instante después */
-.portada .losa-foto { animation: entrar-losa 900ms var(--ease-out) both; }
-.portada .losa-foto-trasera { animation-delay: 120ms; }
-@keyframes entrar-losa { from { opacity: 0; transform: translateY(24px); filter: blur(6px) drop-shadow(0 20px 36px rgba(0, 0, 0, .45)); } }
-.portada-visual.losa-par { flex: 0 1 auto; gap: 20px; align-items: flex-start; margin: 0 auto; }
-/* Crecen con la pantalla: 210 px en portátiles pequeños, hasta 290 px en pantalla completa */
-.losa-par .losa-foto { width: clamp(210px, 21vw, 290px); min-width: 0; flex: 0 1 auto; }
-.losa-par .losa-foto-trasera { margin-top: 40px; }
-
-/* Slab (funda) con la etiqueta arriba y el producto debajo */
-.losa {
-  width: 340px; max-width: 100%; padding: 12px; border-radius: 14px;
-  background: linear-gradient(160deg, #EEF1F5, #CFD6DF); border: 1px solid rgba(255, 255, 255, .7);
-  display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
-}
-.losa-hueco {
-  aspect-ratio: 63 / 88; border-radius: 6px; background: #BFC8D3; overflow: hidden;
-  display: flex; align-items: center; justify-content: center; color: var(--gris-texto); font-size: 13px;
-  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .35);
-}
-.losa-hueco img { width: 100%; height: 100%; object-fit: cover; }
-
 /* Escala de etiquetas (portada) */
 .escala-intro { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
 .escala-intro .aclaracion { font-size: 16px; line-height: 1.55; }

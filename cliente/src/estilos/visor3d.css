@@ -1,0 +1,105 @@
+/* Visor 3D del slab: dos fotos (delante y detrás) montadas en una caja con grosor y cantos de plástico.
+   Proporción de las fotos de los slabs: 699 × 1177. */
+.visor3d {
+  --ancho: clamp(200px, 26vw, 280px);
+  --alto: calc(var(--ancho) * 1.684);
+  --grosor: 14px;
+  margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+
+.visor3d-escenario {
+  position: relative; width: 100%; display: grid; place-items: center;
+  padding: 36px 0 52px; perspective: 1400px;
+  cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+  border-radius: 16px; outline-offset: 4px;
+  /* El zoom se queda dentro del escenario: nunca tapa los controles ni el texto de al lado */
+  overflow: hidden;
+}
+.visor3d-escenario:active { cursor: grabbing; }
+
+.visor3d-zoom {
+  position: relative; transform: scale(var(--zoom, 1)); transform-style: preserve-3d;
+  transition: transform var(--t-media) var(--ease-out);
+}
+
+.visor3d-slab {
+  position: relative; width: var(--ancho); height: var(--alto);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--giro-x, 0deg)) rotateY(var(--giro-y, 0deg));
+  will-change: transform;
+}
+/* Voltear, restablecer y teclado: media vuelta con aceleración y frenada, como al girarlo en la mano */
+.visor3d-slab--suave { transition: transform 700ms var(--ease-in-out); }
+
+/* Caras */
+.visor3d-cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.visor3d-cara img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.visor3d-cara--frontal { transform: translateZ(calc(var(--grosor) / 2)); }
+.visor3d-cara--trasera { transform: rotateY(180deg) translateZ(calc(var(--grosor) / 2)); }
+
+/* El reflejo se desliza por el plástico según el giro (--luz va de -1 a 1) */
+.visor3d-reflejo {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .5) 46%, rgba(255, 255, 255, .12) 54%, transparent 66%);
+  background-size: 260% 100%; background-repeat: no-repeat;
+  background-position: calc(50% - var(--luz, 0) * 70%) 0;
+  -webkit-mask: var(--mascara) center / 100% 100% no-repeat; mask: var(--mascara) center / 100% 100% no-repeat;
+}
+.visor3d-cara--trasera .visor3d-reflejo { background-position: calc(50% + var(--luz, 0) * 70%) 0; }
+
+/* Cantos de plástico: dan grosor al girarlo de lado */
+.visor3d-canto {
+  position: absolute; background: linear-gradient(90deg, #8E99A8, #DDE3EA 45%, #A9B3C0 70%, #7F8A99);
+  backface-visibility: hidden;
+}
+.visor3d-canto--izquierda, .visor3d-canto--derecha { top: 2.5%; height: 95%; width: var(--grosor); left: calc(50% - var(--grosor) / 2); }
+.visor3d-canto--izquierda { transform: rotateY(-90deg) translateZ(calc(var(--ancho) / 2 - 3px)); }
+.visor3d-canto--derecha { transform: rotateY(90deg) translateZ(calc(var(--ancho) / 2 - 3px)); }
+.visor3d-canto--arriba, .visor3d-canto--abajo {
+  left: 3%; width: 94%; height: var(--grosor); top: calc(50% - var(--grosor) / 2);
+  background: linear-gradient(180deg, #8E99A8, #DDE3EA 45%, #A9B3C0 70%, #7F8A99);
+}
+.visor3d-canto--arriba { transform: rotateX(90deg) translateZ(calc(var(--alto) / 2 - 3px)); }
+.visor3d-canto--abajo { transform: rotateX(-90deg) translateZ(calc(var(--alto) / 2 - 3px)); }
+
+/* Sombra en el suelo: se estrecha cuando el slab se ve de canto */
+.visor3d-sombra {
+  position: absolute; left: 50%; bottom: -34px; height: 26px;
+  width: calc(var(--ancho) * var(--sombra, 1)); transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); pointer-events: none;
+}
+
+/* Pie: ayuda y controles */
+.visor3d-pie { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.visor3d-ayuda { font-size: 13px; color: var(--gris-texto); text-align: center; }
+.visor3d-ayuda-tactil { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .visor3d-ayuda-raton { display: none; }
+  .visor3d-ayuda-tactil { display: inline; }
+}
+.visor3d-controles { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--gris-borde); background: var(--blanco); }
+.visor3d-boton {
+  width: 40px; height: 40px; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: transparent; color: var(--azul); cursor: pointer;
+  transition: background-color var(--t-rapida) var(--ease-out), transform var(--t-rapida) var(--ease-out);
+}
+.visor3d-boton:hover:not(:disabled) { background: var(--fondo); }
+.visor3d-boton:active:not(:disabled) { transform: scale(.92); }
+.visor3d-boton:disabled { opacity: .35; cursor: default; }
+.visor3d-zoom-valor { min-width: 52px; text-align: center; font-size: 13px; font-weight: 600; color: var(--gris-texto); }
+
+/* Portada: sobre el azul, más grande y sin caja */
+.visor3d--portada { --ancho: clamp(220px, 21vw, 300px); --grosor: 16px; }
+.visor3d--portada .visor3d-ayuda { color: var(--gris-claro); }
+.visor3d--portada .visor3d-controles { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); }
+.visor3d--portada .visor3d-boton { color: var(--blanco); }
+.visor3d--portada .visor3d-boton:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.visor3d--portada .visor3d-zoom-valor { color: var(--gris-claro); }
+.visor3d--portada .visor3d-escenario { animation: entrar-visor3d 900ms var(--ease-out) both; }
+@keyframes entrar-visor3d { from { opacity: 0; transform: translateY(24px); } }
+
+/* Ficha: una vitrina oscura con un foco de luz; el zoom no se sale de ella */
+.visor3d--ficha { width: 100%; }
+.visor3d--ficha .visor3d-escenario {
+  background: radial-gradient(60% 55% at 50% 40%, rgba(217, 164, 65, .14), transparent 70%), var(--azul);
+}
