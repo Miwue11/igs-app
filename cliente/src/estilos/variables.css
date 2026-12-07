@@ -11,6 +11,8 @@
   --oro-etiqueta: #E9C46A;
   --dorado: #D9A441;
   --dorado-oscuro: #C8922F;
+  /* Dorado para texto pequeño sobre blanco (contraste AA) */
+  --dorado-texto: #87621A;
   --fondo: #F6F7F9;
   --blanco: #FFFFFF;
   --gris-texto: #4A5668;
@@ -28,6 +30,26 @@
 
   --fuente: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fuente-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  /* Titulares: la misma Archivo, más ancha y con el espaciado recogido (recuerda al rótulo de la etiqueta) */
+  --ancho-titular: 116%;
+  --tracking-titular: -0.022em;
+
+  /* Superficies y líneas */
+  --tinta-suave: rgba(19, 35, 58, .08);
+  --crema: #FBF5E7;
+  --crema-borde: #EBD8A9;
+
+  /* Elevación: siempre con desplazamiento y desenfoque, nunca un halo plano */
+  --sombra-1: 0 1px 2px rgba(19, 35, 58, .06), 0 1px 1px rgba(19, 35, 58, .04);
+  --sombra-2: 0 2px 4px rgba(19, 35, 58, .05), 0 8px 20px -6px rgba(19, 35, 58, .12);
+  --sombra-3: 0 4px 8px rgba(19, 35, 58, .06), 0 18px 40px -12px rgba(19, 35, 58, .22);
+
+  /* Movimiento: ease-out fuerte para la interfaz, nada por encima de 300 ms salvo diálogos y la entrada de la portada */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-rapida: 140ms;
+  --t-media: 220ms;
 
   --radio: 10px;
   --radio-sm: 6px;

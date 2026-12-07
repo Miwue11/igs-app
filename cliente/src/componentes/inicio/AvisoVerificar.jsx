@@ -13,7 +13,7 @@ export function AvisoVerificar() {
               ofrecen. La consulta es pública y no necesita cuenta.
             </p>
           </div>
-          <Boton href={RUTAS.CONSULTA} variante="oscuro" grande>Verificar un ID</Boton>
+          <Boton href={RUTAS.CONSULTA} variante="dorado" grande>Verificar un ID</Boton>
         </div>
       </div>
     </section>

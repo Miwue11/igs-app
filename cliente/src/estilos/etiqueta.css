@@ -77,6 +77,10 @@
 
 /* Foto del slab de ejemplo en la portada (PNG/WebP con fondo transparente) */
 .losa-foto { width: 340px; max-width: 100%; height: auto; filter: drop-shadow(0 20px 36px rgba(0, 0, 0, .45)); }
+/* Entrada única de la portada: los dos slabs suben y se enfocan, la trasera un instante después */
+.portada .losa-foto { animation: entrar-losa 900ms var(--ease-out) both; }
+.portada .losa-foto-trasera { animation-delay: 120ms; }
+@keyframes entrar-losa { from { opacity: 0; transform: translateY(24px); filter: blur(6px) drop-shadow(0 20px 36px rgba(0, 0, 0, .45)); } }
 .portada-visual.losa-par { flex: 0 1 auto; gap: 20px; align-items: flex-start; margin: 0 auto; }
 /* Crecen con la pantalla: 210 px en portátiles pequeños, hasta 290 px en pantalla completa */
 .losa-par .losa-foto { width: clamp(210px, 21vw, 290px); min-width: 0; flex: 0 1 auto; }
