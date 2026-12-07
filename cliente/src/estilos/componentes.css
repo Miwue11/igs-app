@@ -59,9 +59,8 @@
 .tarjeta {
   background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: var(--radio);
   padding: 28px; display: flex; flex-direction: column; gap: 12px;
-  box-shadow: var(--sombra-1);
 }
-.tarjeta--destacada { border: 2px solid var(--dorado); box-shadow: var(--sombra-3); }
+.tarjeta--destacada { border: 1.5px solid var(--dorado); background: var(--crema); }
 .tarjeta h3 { font-size: 22px; }
 .insignia {
   align-self: flex-start; background: var(--dorado); color: var(--azul);

@@ -1,4 +1,4 @@
-/* Punto de entrada de estilos: el orden importa (variables → base → componentes → páginas → responsive) */
+/* Punto de entrada de estilos: el orden importa (variables → base → componentes → páginas → movimiento → responsive) */
 @import './variables.css';
 @import './base.css';
 @import './componentes.css';
@@ -6,4 +6,5 @@
 @import './paginas.css';
 @import './panel.css';
 @import './etiqueta.css';
+@import './movimiento.css';
 @import './adaptable.css';

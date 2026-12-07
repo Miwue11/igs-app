@@ -40,10 +40,7 @@
   --crema: #FBF5E7;
   --crema-borde: #EBD8A9;
 
-  /* Elevación: siempre con desplazamiento y desenfoque, nunca un halo plano */
-  --sombra-1: 0 1px 2px rgba(19, 35, 58, .06), 0 1px 1px rgba(19, 35, 58, .04);
-  --sombra-2: 0 2px 4px rgba(19, 35, 58, .05), 0 8px 20px -6px rgba(19, 35, 58, .12);
-  --sombra-3: 0 4px 8px rgba(19, 35, 58, .06), 0 18px 40px -12px rgba(19, 35, 58, .22);
+  /* Sin sombras en tarjetas: la jerarquía la dan filetes, fondos y tipografía. Solo los slabs proyectan sombra. */
 
   /* Movimiento: ease-out fuerte para la interfaz, nada por encima de 300 ms salvo diálogos y la entrada de la portada */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

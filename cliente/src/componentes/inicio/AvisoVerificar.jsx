@@ -1,5 +1,6 @@
 import { RUTAS } from '../../constantes/rutas.js';
 import { Boton } from '../ui/Boton.jsx';
+import { Icono } from '../ui/Icono.jsx';
 
 export function AvisoVerificar() {
   return (
@@ -13,7 +14,7 @@ export function AvisoVerificar() {
               ofrecen. La consulta es pública y no necesita cuenta.
             </p>
           </div>
-          <Boton href={RUTAS.CONSULTA} variante="dorado" grande>Verificar un ID</Boton>
+          <Boton href={RUTAS.CONSULTA} variante="dorado" grande className="boton-flecha">Verificar un ID <Icono nombre="flecha" tamano={18} /></Boton>
         </div>
       </div>
     </section>

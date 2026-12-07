@@ -35,8 +35,11 @@ color de estado (verde, error) se usa como decoración.
 - Secciones a 88 px (48 px en móvil). Más aire encima de un titular que debajo.
 - Las secciones alternan fondo gris y banda blanca (`.seccion-banda`) en lugar de meter todo
   en tarjetas. Los pasos del proceso son una línea de tiempo, no cuatro cajas iguales.
-- Elevación en tres niveles (`--sombra-1`, `-2`, `-3`), siempre con desplazamiento y
-  desenfoque. Prohibidos los halos planos y las barras de color en un solo lado de una caja.
+- **Nada de tarjetas sombreadas.** La jerarquía la dan los filetes de 1 px, los fondos (gris,
+  blanco, crema, azul) y la tipografía. Solo los slabs de la portada proyectan sombra, porque son
+  objetos físicos. Prohibidas las barras de color en un solo lado de una caja.
+- La carta de precios de la portada son columnas separadas por filetes; las preguntas
+  frecuentes, un índice con filetes. Lo destacado se marca con fondo crema, no con sombra.
 
 ## Movimiento
 
@@ -47,8 +50,17 @@ Basado en los principios de Emil Kowalski:
   desplegables y subrayados. Solo el visor de fotos y la entrada de la portada pasan de 300 ms.
 - Los botones ceden a `scale(.97)` al pulsarlos. Nada aparece desde `scale(0)`.
 - Transiciones con propiedades concretas, nunca `transition: all`.
-- Un único momento de entrada: los dos slabs de la portada al cargar.
-- Con `prefers-reduced-motion` se desactivan entradas y desplazamientos.
+- Todo el movimiento vive en `cliente/src/estilos/movimiento.css` y es mejora progresiva.
+- **Entre páginas:** View Transitions API (`enrutador/transicion.js`); la cabecera se queda quieta
+  y el contenido entra con un fundido corto.
+- **Al hacer scroll** (CSS `animation-timeline`, sin JavaScript): los bloques aparecen una vez,
+  la línea de «Cómo funciona» se llena de dorado, la cabecera gana sombra al despegarse y los
+  slabs tienen un paralaje suave.
+- **Efectos del gradeo:** un reflejo cruza el plástico de los slabs al cargar y al pasar el
+  ratón (enmascarado con la propia foto); las etiquetas de la escala suben 2 px con el mismo
+  reflejo; el escudo de «Certificado verificado» dibuja su visto; el total de la calculadora
+  destella al cambiar; copiar el enlace muestra un visto.
+- Con `prefers-reduced-motion` se desactiva todo y la página se ve igual, solo que quieta.
 
 ## Accesibilidad
 

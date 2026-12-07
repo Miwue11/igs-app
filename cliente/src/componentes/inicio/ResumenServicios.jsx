@@ -5,6 +5,7 @@ import { formatoPlazo, formatoPrecio } from '../../utilidades/formato.js';
 import { Tarjeta } from '../ui/Tarjeta.jsx';
 import { Insignia } from '../ui/Insignia.jsx';
 import { Boton } from '../ui/Boton.jsx';
+import { Icono } from '../ui/Icono.jsx';
 
 function TarjetaResumen({ servicio, alElegir }) {
   return (
@@ -30,7 +31,7 @@ export function ResumenServicios({ servicios }) {
       <div className="contenedor">
         <div className="seccion-cabecera">
           <h2 className="seccion-titulo" id="titulo-servicios">Servicios de gradeo</h2>
-          <Enlace href={RUTAS.SERVICIOS}><strong>Comparar todos los servicios</strong></Enlace>
+          <Enlace href={RUTAS.SERVICIOS} className="enlace-flecha">Comparar todos los servicios <Icono nombre="flecha" tamano={18} /></Enlace>
         </div>
         <div className="precios">
           {servicios.map((s) => <TarjetaResumen key={s.codigo} servicio={s} alElegir={solicitar} />)}

@@ -61,7 +61,7 @@
 
 /* Cola */
 .contadores-cola { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.contadores-cola > div { background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: var(--radio); padding: 12px 16px; box-shadow: var(--sombra-1); }
+.contadores-cola > div { background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: var(--radio); padding: 12px 16px; }
 .contadores-cola dt { font-size: 13px; color: var(--gris-texto); }
 .contadores-cola dd { font-size: 28px; font-weight: 800; font-stretch: var(--ancho-titular); }
 .contadores-cola .contador--alerta { background: var(--error-fondo); border-color: var(--error-borde); }

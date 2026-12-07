@@ -39,7 +39,8 @@ function GuiaConsulta() {
 
 function Resultado({ id, producto, error, cargando }) {
   if (!id) return <GuiaConsulta />;
-  if (cargando) return <Cargando texto="Buscando el certificado…" />;
+  // Al cambiar de ID hay un instante sin datos ni error antes de que empiece la nueva búsqueda
+  if (cargando || (!producto && !error)) return <Cargando texto="Buscando el certificado…" />;
   if (error) return <Aviso tipo="error" titulo="Certificado no encontrado">{error.message} Revisa que el ID tenga el formato IGS-AAAA-NNNNNN.</Aviso>;
   return (
     <>

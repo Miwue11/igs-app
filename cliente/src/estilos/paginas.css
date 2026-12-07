@@ -41,17 +41,25 @@
 .precios { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .precio { font-size: 28px; font-weight: 800; }
 .precio small { font-size: 14px; font-weight: 500; color: var(--gris-texto); }
+/* En la portada los tres niveles son una carta de precios abierta: columnas con filetes, sin cajas */
+.precios { gap: 0; border-top: 1px solid var(--gris-claro); border-bottom: 1px solid var(--gris-claro); }
+.precios .tarjeta-resumen {
+  background: none; border: 0; border-radius: 0; padding: 40px 32px 36px;
+  transition: background-color var(--t-media) var(--ease-out);
+}
+.precios .tarjeta-resumen + .tarjeta-resumen { border-left: 1px solid var(--gris-borde); }
+.precios .tarjeta-resumen:hover { background: var(--blanco); }
+.precios .tarjeta--destacada, .precios .tarjeta--destacada:hover { background: var(--crema); }
+.precios .tarjeta-resumen .precio { font-size: 40px; }
 .precios .boton { margin-top: auto; }
-.precios { padding-top: 12px; }
-.tarjeta-resumen { padding-top: 32px; }
 .tarjeta-resumen .precio { margin-top: -4px; }
 
 /* Insignia sobre el borde superior: no empuja el contenido, así todas las tarjetas quedan alineadas */
 .tarjeta { position: relative; }
-.insignia-esquina { position: absolute; top: 0; left: 24px; transform: translateY(-50%); box-shadow: 0 2px 6px rgba(19, 35, 58, .15); }
+.insignia-esquina { position: absolute; top: 0; left: 32px; transform: translateY(-50%); box-shadow: 0 2px 6px rgba(19, 35, 58, .15); }
 
 /* Franja de garantías bajo la portada */
-.franja-confianza { background: var(--blanco); border-bottom: 1px solid var(--gris-borde); box-shadow: var(--sombra-1); position: relative; }
+.franja-confianza { background: var(--blanco); border-bottom: 1px solid var(--gris-borde); }
 .franja-confianza ul {
   list-style: none; margin: 0 auto; padding-top: 28px; padding-bottom: 28px;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
@@ -66,12 +74,11 @@
 /* Preguntas frecuentes */
 .preguntas { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 24px; }
 .preguntas-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.preguntas details {
-  background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: var(--radio); padding: 0 20px;
-  transition: border-color var(--t-media) var(--ease-out), box-shadow var(--t-media) var(--ease-out);
-}
-.preguntas details:hover { border-color: var(--gris-claro); }
-.preguntas details[open] { box-shadow: var(--sombra-2); border-color: var(--gris-claro); }
+/* Preguntas como un índice con filetes, no como cajas */
+.preguntas-lista { column-gap: 48px; row-gap: 0; border-top: 1px solid var(--gris-claro); }
+.preguntas details { border-bottom: 1px solid var(--gris-borde); padding: 0 4px; }
+.preguntas summary { transition: color var(--t-rapida) var(--ease-out); padding-top: 20px; padding-bottom: 20px; }
+.preguntas summary:hover { color: var(--enlace); }
 /* La respuesta se despliega con suavidad donde el navegador lo permite */
 @supports (interpolate-size: allow-keywords) {
   .preguntas { interpolate-size: allow-keywords; }
@@ -86,14 +93,14 @@
 }
 .preguntas summary::-webkit-details-marker { display: none; }
 .preguntas summary::after {
-  content: "+"; position: absolute; right: 0; top: 12px; font-size: 24px; line-height: 1; padding-top: 2px; color: var(--dorado-oscuro);
+  content: "+"; position: absolute; right: 0; top: 16px; font-size: 24px; line-height: 1; padding-top: 2px; color: var(--dorado-oscuro);
   transition: transform var(--t-media) var(--ease-out);
 }
 .preguntas details[open] summary::after { transform: rotate(45deg); }
 .preguntas details p { padding: 0 0 18px; color: var(--gris-texto); line-height: 1.6; }
 .llamada {
   background: radial-gradient(70% 120% at 100% 0%, rgba(217, 164, 65, .14), transparent 60%), var(--azul);
-  color: var(--blanco); border-radius: 16px; padding: 48px; box-shadow: var(--sombra-3);
+  color: var(--blanco); border-radius: 16px; padding: 56px 48px;
   display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;
 }
 .llamada > div { flex: 999 1 420px; display: flex; flex-direction: column; gap: 10px; }
@@ -193,7 +200,7 @@
 }
 .lista-datos {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra-1);
+  background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: var(--radio); overflow: hidden;
 }
 .lista-datos > div { padding: 14px 18px; border-bottom: 1px solid var(--gris-borde); }
 .lista-datos dt { font-size: 12px; font-weight: 600; color: var(--gris-texto); text-transform: uppercase; letter-spacing: .08em; }
@@ -212,7 +219,7 @@
 .comentario p { color: var(--gris-texto); line-height: 1.55; }
 
 /* Acceder y contacto */
-.tarjeta-formulario { flex: 1 1 360px; padding: 36px; gap: 16px; border-radius: 14px; box-shadow: var(--sombra-2); }
+.tarjeta-formulario { flex: 1 1 360px; padding: 36px; gap: 16px; border-radius: 14px; }
 .tarjeta-formulario h2 { font-size: 24px; }
 .mapa { height: 300px; border-radius: 12px; }
 .datos-contacto { padding: 24px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
