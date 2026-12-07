@@ -172,7 +172,7 @@ export const articuloDesdeCarta = (carta, idioma = '') => {
     anio: carta.anio ? String(carta.anio) : '',
     numero: carta.numero,
     idioma,
-    rareza: [carta.rareza, carta.variedad].filter(Boolean).join(' · '),
+    rareza: [carta.rareza, carta.variedad].filter(Boolean).join(', '),
     imagen: carta.imagen,
     valorDeclarado: '',
   };

@@ -35,7 +35,7 @@ export function EtiquetaIGS({ producto, className }) {
       </div>
 
       <div className="etiqueta-datos" aria-hidden="true">
-        <p className="etiqueta-linea">{[anio, expansion].filter(Boolean).join(' · ') || '—'}</p>
+        <p className="etiqueta-linea">{anio || expansion ? [anio, expansion].filter(Boolean).map((t) => <span key={t}>{t}</span>) : '—'}</p>
         <p className={clases('etiqueta-nombre', titulo.length > NOMBRE_LARGO && 'largo')}>{titulo}</p>
         <small className="etiqueta-cert">Nº cert. {certificado}</small>
       </div>

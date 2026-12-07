@@ -9,8 +9,8 @@ export function TarjetaServicio({ servicio, alSolicitar }) {
   return (
     <Tarjeta destacada={servicio.destacado} className="servicio">
       {servicio.destacado && <Insignia esquina>Más solicitado</Insignia>}
-      <span className="servicio-categoria">{nombreCategoriaServicio(servicio.categoria)}</span>
       <h2>{servicio.nombre}</h2>
+      <p className="servicio-categoria">{nombreCategoriaServicio(servicio.categoria)}</p>
       <p>{servicio.descripcion}</p>
       <ul className="ventajas">
         {ventajasServicio(servicio).map((v) => <li key={v}>{v}</li>)}

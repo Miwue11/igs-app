@@ -22,7 +22,7 @@ function SelectorServicio({ servicios, valor, alCambiar, error }) {
             <span className="opcion-servicio-cuerpo">
               <strong>{s.nombre}</strong>
               <span className="opcion-servicio-precio">{formatoPrecio(s.precio)}<small> / artículo</small></span>
-              <span className="pequeno">{formatoPlazo(s.plazoDias)} · {s.valorMax == null ? 'sin límite de valor' : `hasta ${formatoValorMax(s.valorMax)}`}</span>
+              <span className="pequeno">{formatoPlazo(s.plazoDias)}, {s.valorMax == null ? 'sin límite de valor' : `hasta ${formatoValorMax(s.valorMax)}`}</span>
             </span>
           </label>
         ))}
