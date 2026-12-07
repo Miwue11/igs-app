@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "IGS · Iberian Grading Services — sistema de gestión de gradeo de coleccionables",
+  "description": "IGS Iberian Grading Services: sistema de gestión de gradeo de coleccionables",
   "workspaces": [
     "compartido",
     "servidor",

@@ -1,4 +1,4 @@
-# IGS · Iberian Grading Services
+# IGS Iberian Grading Services
 
 Sistema de gestión de una empresa de gradeo de productos coleccionables.
 TFG (proyecto intermodular de DAW): Miguel López Rodríguez.
@@ -36,10 +36,10 @@ una **hoja de envío** imprimible mientras el paquete no ha llegado y el resulta
 | Acceder | Inicio de sesión y registro (mostrar contraseña); en la demo, botones para entrar como cada perfil |
 | Mi cuenta | Resumen, pedidos con seguimiento y nuevo pedido |
 | Información legal | Aviso legal, privacidad y cookies (`/legal?seccion=…`) |
-| Panel · Cola | Contadores de urgencia, cola ordenada con una acción por pedido y detalle de artículos e historial |
-| Panel · Gradear | Por pasos: pedido y artículo, datos (ya rellenos), subnotas con botones, fotos; publica y pasa al siguiente artículo |
-| Panel · Tickets | Filtro por estado, hilo de cada ticket y respuestas |
-| Panel · Usuarios | Buscador, filtro por rol, cambio de rol y activar o desactivar cuentas (solo administradores) |
+| Panel: Cola | Contadores de urgencia, cola ordenada con una acción por pedido y detalle de artículos e historial |
+| Panel: Gradear | Por pasos: pedido y artículo, datos (ya rellenos), subnotas con botones, fotos; publica y pasa al siguiente artículo |
+| Panel: Tickets | Filtro por estado, hilo de cada ticket y respuestas |
+| Panel: Usuarios | Buscador, filtro por rol, cambio de rol y activar o desactivar cuentas (solo administradores) |
 
 En el móvil, las tablas de pedidos, cola, tickets y usuarios se muestran como tarjetas.
 
@@ -157,7 +157,7 @@ Solo se guardan **cartas sueltas** de los juegos que **no tienen API gratuita**.
    Cada vez que se abre la página se genera un token nuevo y todos siguen siendo válidos.
 2. En Render → servicio `igs-app` → **Environment** → variable `CARDTRADER_TOKEN` con el token → «Save, rebuild, and deploy».
 3. Al arrancar, si el catálogo nunca se ha descargado entero, el servidor lo descarga **en segundo plano** (la web sigue funcionando).
-   En **Logs** aparece `Sincronizando el catálogo de CardTrader…`, una línea `[igs] CardTrader · <juego>: N cartas en M expansiones` por juego
+   En **Logs** aparece `Sincronizando el catálogo de CardTrader…`, una línea `[igs] CardTrader, <juego>: N cartas en M expansiones` por juego
    y al final `Catálogo de CardTrader sincronizado: …`.
 
 **Actualizarlo cuando salgan expansiones nuevas** (no es automático; por ejemplo, una vez al mes)
@@ -200,7 +200,7 @@ igs-app/
 │   │   ├── rutas/          rutas + middlewares de cada recurso
 │   │   ├── middlewares/    sesión y roles, validación, fotos, web, errores
 │   │   └── utilidades/
-│   ├── scripts/            cargarDatos.js · comprobar.js · copiaSeguridad.js
+│   ├── scripts/            cargarDatos.js, comprobar.js, copiaSeguridad.js
 │   └── pruebas/
 ├── cliente/                Interfaz web (React + Vite)
 │   └── src/
@@ -270,23 +270,23 @@ npm run restaurar -- copias/igs_2026-10-26-12-20.json.gz   # restaura una (reemp
 
 | Método | Ruta | Acceso |
 |---|---|---|
-| POST | /api/acceso/registro · /entrar · /salir | público |
+| POST | /api/acceso/registro, /entrar, /salir | público |
 | GET | /api/acceso/yo | con sesión |
 | GET | /api/servicios | público |
 | GET | /api/productos/:idCertificado | público |
 | POST | /api/productos/:idCertificado/verificar-uv | público (limitado) |
 | GET | /api/productos/:idCertificado/codigo-uv | trabajador, admin |
 | POST | /api/productos (multipart: datos + fotos; gradea un artículo del pedido) | trabajador, admin |
-| POST · GET | /api/pedidos · /api/pedidos/mios | cliente |
+| POST, GET | /api/pedidos, /api/pedidos/mios | cliente |
 | GET | /api/pedidos/cola?estado= | trabajador, admin |
 | PATCH | /api/pedidos/:codigo/estado (solo al siguiente estado) | trabajador, admin |
 | POST | /api/pedidos/:codigo/articulos/:indice/no-gradeable | trabajador, admin |
 | POST | /api/tickets | público |
-| GET · PATCH | /api/tickets · /api/tickets/:codigo/estado | trabajador, admin |
+| GET, PATCH | /api/tickets, /api/tickets/:codigo/estado | trabajador, admin |
 | POST | /api/tickets/:codigo/respuestas | trabajador, admin |
-| GET · PATCH | /api/usuarios · /api/usuarios/:id/rol | admin |
+| GET, PATCH | /api/usuarios, /api/usuarios/:id/rol | admin |
 | PATCH | /api/usuarios/:id/activo (`{ "activo": true \| false }`) | admin |
 | POST | /api/ia/etiqueta (foto) | trabajador, admin |
-| GET | /api/catalogo/juegos · /api/catalogo/cartas?juego=&q= | público (limitado) |
+| GET | /api/catalogo/juegos, /api/catalogo/cartas?juego=&q= | público (limitado) |
 
 La sesión es un JWT en una cookie `httpOnly` y las contraseñas se guardan cifradas con bcrypt.

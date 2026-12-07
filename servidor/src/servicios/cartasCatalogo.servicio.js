@@ -180,7 +180,7 @@ export const sincronizarCardTrader = async ({ registrar = console.log } = {}) =>
       delJuego += cartas.length;
     }
     total += delJuego;
-    registrar(`[igs] CardTrader · ${juego.display_name || juego.name}: ${delJuego} cartas en ${suyas.length} expansiones`);
+    registrar(`[igs] CardTrader, ${juego.display_name || juego.name}: ${delJuego} cartas en ${suyas.length} expansiones`);
   }
 
   await Contador.findByIdAndUpdate(CLAVE_SINCRONIZACION, { secuencia: Date.now() }, { upsert: true });

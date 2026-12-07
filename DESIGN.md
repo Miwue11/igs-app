@@ -1,4 +1,4 @@
-# DESIGN.md · Sistema visual de IGS
+# DESIGN.md: sistema visual de IGS
 
 La web de IGS tiene que transmitir lo mismo que un slab bien cerrado: rigor, materia y confianza.
 La dirección visual sale de la propia etiqueta: azul marino de fondo, dorado como acento y crema
@@ -32,7 +32,7 @@ color de estado (verde, error) se usa como decoración.
 
 ## Textos
 
-- Sin el punto medio «·» ni rayas «—» como separadores: listas con comas, títulos de pestaña con « | ».
+- Sin punto medio ni rayas como separadores: listas con comas, títulos de pestaña con « | ».
 - Sin antetítulos encima de los titulares y sin textos de ayuda bajo las imágenes.
 - Sin glifos (✓, →) en lugar de iconos: los iconos son SVG de trazo.
 
