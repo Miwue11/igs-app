@@ -62,6 +62,24 @@ Basado en los principios de Emil Kowalski:
   destella al cambiar; copiar el enlace muestra un visto.
 - Con `prefers-reduced-motion` se desactiva todo y la página se ve igual, solo que quieta.
 
+## Visor 3D del slab
+
+`componentes/visor3d/VisorSlab3D.jsx` monta las dos fotos del slab (delante y detrás) en una caja
+CSS 3D con grosor y cantos de plástico. Sin librerías: `transform-style: preserve-3d`.
+
+- Se gira arrastrando con el ratón o el dedo (con inercia), se voltea con doble clic o con el
+  botón, y se acerca con pellizco, Ctrl + rueda o los botones + y −.
+- Teclado: flechas para girar, V para dar la vuelta, + y − para el zoom, 0 para restablecer.
+- En el móvil solo captura el gesto horizontal (`touch-action: pan-y`): deslizar en vertical
+  sigue desplazando la página.
+- El ángulo se escribe en variables CSS (`--giro-x`, `--giro-y`, `--luz`) sin pasar por el
+  estado de React; React solo pinta la cara visible y el zoom. Los cálculos son funciones puras
+  en `utilidades/giro3d.js` y el gesto vive en `hooks/useGiro3D.js`.
+- En la portada se balancea en reposo hasta que alguien lo toca, y solo mientras se ve. Con
+  «reducir movimiento» no hay balanceo ni inercia.
+- En la ficha de un producto se usa cuando hay foto del anverso y del reverso, en una vitrina
+  azul; si no, se muestran las fotos como antes.
+
 ## Accesibilidad
 
 - Foco visible dorado de 3 px en todo lo interactivo.

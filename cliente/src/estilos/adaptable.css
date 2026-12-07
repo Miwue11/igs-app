@@ -17,11 +17,11 @@
   .pie-marca { grid-column: 1 / -1; max-width: none; }
 }
 
-/* Móviles grandes (hasta 700px): la trasera del slab va debajo de la frontal */
+/* Móviles grandes (hasta 700px): el visor 3D ocupa todo el ancho bajo el texto */
 @media (max-width: 700px) {
-  .portada-visual.losa-par { flex: 1 1 100%; width: 100%; flex-direction: column; align-items: center; margin: 0; }
-  .portada-visual.losa-par .losa-foto { flex: none; width: 58%; max-width: 220px; margin: 0 auto; }
-  .portada-visual.losa-par .losa-foto-trasera { margin-top: 0; }
+  .portada-visual { flex-basis: 100%; }
+  .visor3d--portada { --ancho: min(58vw, 230px); }
+  .visor3d--ficha { --ancho: min(56vw, 240px); }
 }
 
 /* Móvil (hasta 600px) */
@@ -53,7 +53,6 @@
   .portada { padding: 36px 0 48px; }
   .portada-texto { font-size: 16px; }
   .en-linea .boton { width: 100%; }
-  .losa, .losa-foto { width: 100%; max-width: 300px; }
 
   .recomendacion { grid-template-columns: 44px minmax(0, 1fr); }
   .recomendacion img, .recomendacion-sin-foto { width: 44px; height: 61px; }

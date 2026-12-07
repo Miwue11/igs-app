@@ -166,6 +166,11 @@
 .fotos { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .fotos-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .fotos-rejilla > * { aspect-ratio: 3 / 4.2; }
+/* Miniaturas bajo el visor 3D para ver cada foto a pantalla completa */
+.fotos-miniaturas { display: flex; justify-content: center; gap: 10px; }
+.fotos-miniaturas > .foto-boton { width: 64px; height: auto; aspect-ratio: 699 / 1177; border-radius: var(--radio-sm); }
+.fotos-miniaturas .foto { border-radius: var(--radio-sm); }
+.fotos-miniaturas .foto { object-fit: contain; background: var(--azul); }
 .fotos p { font-size: 13px; color: var(--gris-texto); }
 .producto-datos { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .producto-titulo { display: flex; flex-direction: column; gap: 6px; }
@@ -344,3 +349,4 @@
   .tabla-pedidos .fila-pedido td { border-top: 0; }
   .tabla-pedidos tbody .fila-pedido { border-top: 1px solid var(--gris-borde); }
 }
+.fotos-miniaturas .foto-lupa { display: none; }

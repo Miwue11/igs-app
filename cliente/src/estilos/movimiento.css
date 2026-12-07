@@ -11,23 +11,7 @@
 @keyframes entrar-pagina { from { opacity: 0; transform: translateY(10px); } }
 
 /* ---------- Brillo del plástico ---------- */
-/* Un reflejo diagonal cruza el slab una vez al cargar y otra cada vez que pasas por encima.
-   La foto hace de máscara para que el brillo se quede dentro del plástico. */
-.losa-foto::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, .55) 47%, rgba(255, 255, 255, .15) 53%, transparent 60%);
-  background-size: 250% 100%; background-position: 120% 0; background-repeat: no-repeat;
-  -webkit-mask: var(--mascara) center / 100% 100% no-repeat; mask: var(--mascara) center / 100% 100% no-repeat;
-  mix-blend-mode: screen;
-}
-.portada .losa-foto::after { animation: reflejo 1400ms var(--ease-in-out) 700ms both; }
-.portada .losa-foto-trasera::after { animation-delay: 820ms; }
-/* Otro nombre de animación para que el paso del ratón la reinicie aunque ya se viera al cargar */
-.portada .losa-foto:hover::after { animation: reflejo-repite 1100ms var(--ease-in-out) both; }
-@keyframes reflejo { from { background-position: 120% 0; } to { background-position: -40% 0; } }
-@keyframes reflejo-repite { from { background-position: 120% 0; } to { background-position: -40% 0; } }
-
-/* Las etiquetas de la escala reaccionan igual: suben 2 px y las cruza el reflejo */
+/* Las etiquetas de la escala suben 2 px y las cruza un reflejo (el del slab 3D está en visor3d.css) */
 .escala-etiquetas .etiqueta-igs { position: relative; transition: transform var(--t-media) var(--ease-out); }
 .escala-etiquetas .etiqueta-igs::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -36,6 +20,7 @@
 }
 .escala-etiquetas figure:hover .etiqueta-igs { transform: translateY(-2px); }
 .escala-etiquetas figure:hover .etiqueta-igs::after { animation: reflejo 900ms var(--ease-in-out) both; }
+@keyframes reflejo { from { background-position: 120% 0; } to { background-position: -40% 0; } }
 
 /* ---------- Verificación ---------- */
 /* El escudo del certificado verificado dibuja su marca de visto al aparecer */

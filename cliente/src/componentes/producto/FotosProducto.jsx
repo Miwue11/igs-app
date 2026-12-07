@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Foto, rutaImagen } from '../ui/Foto.jsx';
+import { VisorSlab3D } from '../visor3d/VisorSlab3D.jsx';
 
 /** Miniatura que se amplía a pantalla completa en un <dialog> (Esc o el botón la cierran). */
 function FotoAmpliable({ src, texto, className }) {
@@ -35,6 +36,18 @@ export function FotosProducto({ imagenes = {}, imagenReferencia = null }) {
           <FotoAmpliable src={imagenReferencia} texto="Imagen oficial de la carta" className="foto-referencia" />
         </div>
         <p>Imagen oficial de la carta como referencia. Las fotos de IGS se añaden tras el encapsulado.</p>
+      </section>
+    );
+  }
+  if (imagenes.anverso && imagenes.reverso) {
+    return (
+      <section className="fotos" aria-label="Imágenes">
+        <VisorSlab3D frontal={imagenes.anverso} trasera={imagenes.reverso} textoFrontal="Foto del anverso" textoTrasera="Foto del reverso" />
+        <div className="fotos-miniaturas">
+          <FotoAmpliable src={imagenes.anverso} texto="Foto del anverso" />
+          <FotoAmpliable src={imagenes.reverso} texto="Foto del reverso" />
+        </div>
+        <p>Fotos tomadas por IGS tras el encapsulado. Gira el slab en 3D o pulsa una miniatura para verla a pantalla completa.</p>
       </section>
     );
   }
