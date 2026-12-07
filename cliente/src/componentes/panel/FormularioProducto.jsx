@@ -25,7 +25,7 @@ function NotaCalculada({ subnotas }) {
   return (
     <p className={`nota-calculada etiqueta-${nivelGrado(nota, grado)}`} aria-live="polite">
       <strong>{formatoNota(nota)}</strong>
-      <span>Nota final · <b>{grado}</b><br /><small>Media de las subnotas; nunca más de 1 punto sobre la más baja.</small></span>
+      <span>Nota final: <b>{grado}</b><br /><small>Media de las subnotas; nunca más de 1 punto sobre la más baja.</small></span>
     </p>
   );
 }
@@ -38,11 +38,11 @@ export function FormularioProducto({ formulario, pedidos, fotos, extra }) {
   const pedido = pedidos.find((p) => p.codigo === valores.pedido);
   const opcionesPedido = pedidos.map((p) => ({
     valor: p.codigo,
-    texto: `${p.codigo} · ${p.cliente?.nombre ?? ''} · ${pendientes(p).length} pendientes`,
+    texto: `${p.codigo}, ${p.cliente?.nombre ?? ''}, ${pendientes(p).length} pendientes`,
   }));
   const opcionesArticulo = pendientes(pedido).map((a) => ({
     valor: String(a.indice),
-    texto: `${a.indice + 1}. ${a.nombre}${a.expansion ? ` · ${a.expansion}` : ''} · ${formatoPrecio(a.valorDeclarado)}`,
+    texto: `${a.indice + 1}. ${a.nombre}${a.expansion ? `, ${a.expansion}` : ''}, ${formatoPrecio(a.valorDeclarado)}`,
   }));
 
   const elegirPedido = (e) => rellenar({ pedido: e.target.value, articulo: '' });
@@ -68,7 +68,7 @@ export function FormularioProducto({ formulario, pedidos, fotos, extra }) {
       )}
       {pedido && (
         <p className="completo progreso-pedido" aria-live="polite">
-          {posicion ? <>Artículo <strong>{posicion} de {pedido.unidades}</strong> · </> : null}
+          {posicion ? <>Artículo <strong>{posicion} de {pedido.unidades}</strong>. </> : null}
           {quedan.length === 0 ? 'Todos los artículos de este pedido están resueltos.' : `${quedan.length} pendientes en ${pedido.codigo}`}
         </p>
       )}

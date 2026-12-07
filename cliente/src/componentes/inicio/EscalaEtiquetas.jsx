@@ -6,18 +6,18 @@ const PERFECTAS = { centrado: 10, esquinas: 10, bordes: 10, superficie: 10 };
 const NIVELES = [
   {
     producto: { ...EJEMPLO, nota: 10, subnotas: PERFECTAS },
-    titulo: '10 · PRISTINE (granate y oro)',
+    titulo: '10 PRISTINE (granate y oro)',
     texto: 'Solo cuando el centrado, las esquinas, los bordes y la superficie obtienen un 10. La etiqueta entera cambia a granate: la máxima distinción de IGS.',
   },
   {
     producto: { ...EJEMPLO, nota: 10, idCertificado: 'IGS-2026-000002' },
-    titulo: '10 y 9,5 · GEM MINT (marco de oro)',
+    titulo: '10 y 9,5 GEM MINT (marco de oro)',
     texto: 'Producto en estado de gema: cualquier defecto solo se aprecia con aumento.',
   },
   {
     producto: { ...EJEMPLO, nota: 9, idCertificado: 'IGS-2026-000003' },
     titulo: 'Del 9 hacia abajo (marco de plata)',
-    texto: 'De 9 · MINT a 1 · POOR. El nombre del grado aparece siempre bajo la nota.',
+    texto: 'Del 9 MINT al 1 POOR. El nombre del grado aparece siempre bajo la nota.',
   },
 ];
 

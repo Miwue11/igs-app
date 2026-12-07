@@ -71,12 +71,6 @@
 
 /* Pie: ayuda y controles */
 .visor3d-pie { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.visor3d-ayuda { font-size: 13px; color: var(--gris-texto); text-align: center; }
-.visor3d-ayuda-tactil { display: none; }
-@media (hover: none) and (pointer: coarse) {
-  .visor3d-ayuda-raton { display: none; }
-  .visor3d-ayuda-tactil { display: inline; }
-}
 .visor3d-controles { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--gris-borde); background: var(--blanco); }
 .visor3d-boton {
   width: 40px; height: 40px; border: 0; border-radius: 50%; display: grid; place-items: center;
@@ -90,7 +84,6 @@
 
 /* Portada: sobre el azul, más grande y sin caja */
 .visor3d--portada { --ancho: clamp(220px, 21vw, 300px); --grosor: 16px; }
-.visor3d--portada .visor3d-ayuda { color: var(--gris-claro); }
 .visor3d--portada .visor3d-controles { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); }
 .visor3d--portada .visor3d-boton { color: var(--blanco); }
 .visor3d--portada .visor3d-boton:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }

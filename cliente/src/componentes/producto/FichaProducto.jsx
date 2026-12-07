@@ -30,7 +30,7 @@ export function FichaProducto({ producto }) {
           <h1>{producto.nombre}</h1>
           <div className="producto-resumen">
             <span className={`nota-linea nota-${nivelGrado(producto.nota, producto.etiquetaGrado)}`}>
-              Grado {formatoNota(producto.nota)} · {producto.etiquetaGrado}
+              Grado {formatoNota(producto.nota)} {producto.etiquetaGrado}
             </span>
             <span className="apagado">Gradeado el {formatoFecha(producto.fechaGradeo)}</span>
           </div>

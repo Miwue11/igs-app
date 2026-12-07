@@ -120,12 +120,16 @@
 .servicios { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .servicio { gap: 14px; }
 .servicio-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.servicio-categoria { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dorado-texto); }
+.servicio-categoria { font-size: 14px; font-weight: 600; color: var(--dorado-texto); margin-top: -8px; }
 .servicio h2 { font-size: 24px; }
 .servicio p { color: var(--gris-texto); }
 .ventajas { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .ventajas li { padding-left: 22px; position: relative; }
-.ventajas li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 800; }
+.ventajas li::before {
+  content: ""; position: absolute; left: 0; top: .3em; width: 14px; height: 14px; background: var(--verde);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .servicio-datos {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
   padding: 14px 0; border-top: 1px solid var(--gris-borde); border-bottom: 1px solid var(--gris-borde);
@@ -233,8 +237,9 @@
 
 /* En pantalla grande la columna de etiquetas y fotos acompaña al desplazarse */
 @media (min-width: 901px) {
-  .producto { align-items: flex-start; }
-  .producto-visual { position: sticky; top: 24px; }
+  /* Dos columnas fijas: con flex-wrap, entre 900 y 1000 px se apilaban y la columna fija se quedaba descolocada */
+  .producto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+  .producto-visual { position: sticky; top: 96px; }
 }
 
 /* Consulta sin ID: cómo encontrar el ID en la etiqueta */
@@ -258,7 +263,6 @@
 
 /* Mi cuenta */
 .cabecera-cuenta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
-.antetitulo-claro { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dorado-texto); }
 .pagina-cabecera .titulo-cuenta { font-size: 34px; }
 .resumen-cuenta { display: flex; gap: 12px; flex-wrap: wrap; }
 .resumen-cuenta > div {

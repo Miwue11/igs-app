@@ -48,7 +48,6 @@ export function PaginaMiCuenta() {
       <div className="contenedor">
         <div className="cabecera-cuenta">
           <div className="pagina-cabecera">
-            <span className="antetitulo-claro">Mi cuenta</span>
             <h1 className="titulo-cuenta">Hola, {usuario.nombre}</h1>
             <p>Sigue tus pedidos, consulta el resultado de cada artículo y haz un pedido nuevo.</p>
           </div>

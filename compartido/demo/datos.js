@@ -152,7 +152,7 @@ export const DEMO_PRODUCTOS = [
     idCertificado: 'IGS-2026-000003', pedido: 'PED-0006', articulo: 2, nombre: 'Charizard', nota: 9.5,
     subnotas: { centrado: 9.5, esquinas: 9.5, bordes: 9.5, superficie: 10 },
     marca: 'Pokémon', anio: 1999, expansion: 'Base Set', clase: 'Rara holográfica', numeroTarjeta: '4/102',
-    categoria: 'tcg', variedad: 'Holo · Unlimited', idioma: 'Inglés', gradeado: 33,
+    categoria: 'tcg', variedad: 'Holo Unlimited', idioma: 'Inglés', gradeado: 33,
     comentario: 'Holo limpio y superficie excelente. Centrado 55/45, dentro del margen de GEM MINT.',
   },
 ];

@@ -31,7 +31,7 @@ export function CalculadoraPedido({ servicios, alElegir }) {
         <div className="campo">
           <label htmlFor="calc-servicio">Servicio</label>
           <select id="calc-servicio" className="selector" value={codigo} onChange={(e) => setCodigo(e.target.value)}>
-            {conPrecio.map((s) => <option key={s.codigo} value={s.codigo}>{s.nombre} · {formatoPrecio(s.precio)}</option>)}
+            {conPrecio.map((s) => <option key={s.codigo} value={s.codigo}>{s.nombre} ({formatoPrecio(s.precio)})</option>)}
           </select>
         </div>
         <div className="campo">

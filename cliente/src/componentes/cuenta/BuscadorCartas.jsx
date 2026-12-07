@@ -113,8 +113,8 @@ export function BuscadorCartas({ alAnadir }) {
                 <Miniatura carta={c} />
                 <div className="recomendacion-datos">
                   <strong>{c.nombre}</strong>
-                  <span>{[c.expansion, c.anio].filter(Boolean).join(' · ')}</span>
-                  <span className="mono">{[c.numero, c.rareza].filter(Boolean).join(' · ')}</span>
+                  <span>{[c.expansion, c.anio].filter(Boolean).join(', ')}</span>
+                  <span className="mono">{[c.numero, c.rareza].filter(Boolean).join(', ')}</span>
                 </div>
                 <Boton variante={veces ? 'oscuro' : 'contorno'} onClick={() => anadir(c)}
                   aria-label={`Añadir ${c.nombre} de ${c.expansion} al pedido`}>

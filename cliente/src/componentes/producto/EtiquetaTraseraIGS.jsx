@@ -56,8 +56,8 @@ export function EtiquetaTraseraIGS({ producto, origen, codigoUV = null, uv = fal
         </div>
       </div>
       <div className="trasera-uv" aria-hidden="true">
-        <span>{codigoUV ?? '····-····'}</span>
-        <small>IGS · UV</small>
+        <span>{codigoUV ?? 'XXXX-XXXX'}</span>
+        <small>IGS UV</small>
       </div>
       <div className="trasera-pie" aria-hidden="true">
         <CodigoBarras texto={idCertificado || '0000000000'} />

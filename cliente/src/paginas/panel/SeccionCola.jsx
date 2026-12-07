@@ -59,7 +59,7 @@ export function SeccionCola() {
     try {
       const nuevo = siguienteEstado(pedido.estado);
       await api.pedidos.cambiarEstado(pedido.codigo, nuevo);
-      setAviso({ tipo: 'ok', texto: `${pedido.codigo} → ${ETIQUETAS_ESTADO_PEDIDO[nuevo]}` });
+      setAviso({ tipo: 'ok', texto: `${pedido.codigo} pasa a ${ETIQUETAS_ESTADO_PEDIDO[nuevo]}` });
       await recargar();
     } catch (e) {
       setAviso({ tipo: 'error', texto: e.message });

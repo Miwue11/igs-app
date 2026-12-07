@@ -23,7 +23,7 @@ export function AvisoModoDemo() {
 
   return (
     <div className="barra-demo" role="note">
-      <span>Demo · datos de ejemplo<span className="barra-demo-extra"> que se pierden al recargar</span></span>
+      <span>Demo: datos de ejemplo<span className="barra-demo-extra"> que se pierden al recargar</span></span>
       <button type="button" className="barra-demo-cerrar" onClick={cerrar} aria-label="Cerrar aviso de demo">×</button>
     </div>
   );
