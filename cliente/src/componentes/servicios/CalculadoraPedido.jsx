@@ -43,7 +43,7 @@ export function CalculadoraPedido({ servicios, alElegir }) {
       <dl className="calculadora-resultado" aria-live="polite">
         <div><dt>Gradeo ({plural(unidades, 'artículo')})</dt><dd>{formatoPrecio(importe.gradeo)}</dd></div>
         <div><dt>Envío de vuelta asegurado</dt><dd>{formatoPrecio(ENVIO_VUELTA_EUR)}</dd></div>
-        <div className="calculadora-total"><dt>Total</dt><dd>{formatoPrecio(importe.total)}</dd></div>
+        <div className="calculadora-total"><dt>Total</dt><dd key={importe.total} className="cifra-cambia">{formatoPrecio(importe.total)}</dd></div>
         <div><dt>Publicado como muy tarde, si lo envías hoy</dt><dd>{formatoFecha(sumarDias(DIAS_TRANSITO + servicio.plazoDias))}*</dd></div>
       </dl>
       <p className="pequeno">* Estimación con {DIAS_TRANSITO} días de envío hasta IGS. El plazo garantizado empieza cuando recibimos el paquete.</p>

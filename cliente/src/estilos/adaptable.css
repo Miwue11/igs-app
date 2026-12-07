@@ -2,6 +2,8 @@
 
 /* Tablet (hasta 900px) */
 @media (max-width: 900px) {
+  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .paso:nth-child(2n)::before, .paso:nth-child(2n)::after { display: none; }
   .portada .contenedor { gap: 32px; }
   .servicios { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .franja-confianza ul { grid-template-columns: 1fr; gap: 16px; }
@@ -42,6 +44,10 @@
   .seccion { padding: 48px 0; }
   .seccion-ajustada { padding-bottom: 48px; }
   .seccion-titulo { font-size: 26px; }
+  .seccion-banda { margin-bottom: 48px; }
+  /* En el móvil la cabecera no se queda fija: ocuparía demasiada pantalla */
+  .cabecera { position: static; }
+  [id] { scroll-margin-top: 16px; }
   .tarjeta { padding: 22px; }
 
   .portada { padding: 36px 0 48px; }
@@ -52,8 +58,21 @@
   .recomendacion { grid-template-columns: 44px minmax(0, 1fr); }
   .recomendacion img, .recomendacion-sin-foto { width: 44px; height: 61px; }
   .recomendacion .boton { grid-column: 1 / -1; width: 100%; }
-  .pasos, .precios, .servicios { grid-template-columns: 1fr; }
-  .llamada { padding: 24px; gap: 20px; }
+  .precios, .servicios { grid-template-columns: 1fr; }
+  .precios .tarjeta-resumen { padding: 32px 4px 28px; }
+  .precios .tarjeta--destacada { padding-left: 20px; padding-right: 20px; }
+  .precios .tarjeta-resumen + .tarjeta-resumen { border-left: 0; border-top: 1px solid var(--gris-borde); }
+  /* Pasos en vertical: el número a la izquierda y la línea bajando */
+  .pasos { grid-template-columns: 1fr; gap: 28px; }
+  .paso { padding: 8px 0 0 64px; }
+  .paso::before, .paso:nth-child(2n)::before { display: block; top: 52px; bottom: -28px; left: 21px; right: auto; width: 2px; height: auto; background: var(--gris-borde); }
+  .paso:first-child::before { background: var(--dorado); }
+  .paso:last-child::before { display: none; }
+  .paso::after, .paso:nth-child(2n)::after { display: block; top: 52px; bottom: -28px; left: 21px; right: auto; width: 2px; height: auto; transform-origin: top; animation-name: llenar-linea-vertical; }
+  .paso:last-child::after { display: none; }
+  @keyframes llenar-linea-vertical { from { transform: scaleY(0); } }
+  .llamada { padding: 28px 24px; }
+  .llamada { gap: 20px; }
   .llamada h2 { font-size: 22px; }
   .llamada .boton { width: 100%; }
 

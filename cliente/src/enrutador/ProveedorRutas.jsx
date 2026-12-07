@@ -1,5 +1,6 @@
 import { createContext, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { conBase, sinBase } from './base.js';
+import { conTransicion } from './transicion.js';
 
 /**
  * Enrutador ligero basado en la History API (sin dependencias).
@@ -27,8 +28,10 @@ export function ProveedorRutas({ children }) {
   const navegar = useCallback((destino, { reemplazar = false } = {}) => {
     const [url, ancla] = destino.split('#');
     if (url !== urlActual()) {
-      window.history[reemplazar ? 'replaceState' : 'pushState'](null, '', conBase(destino));
-      window.dispatchEvent(new Event(EVENTO_NAVEGAR));
+      conTransicion(() => {
+        window.history[reemplazar ? 'replaceState' : 'pushState'](null, '', conBase(destino));
+        window.dispatchEvent(new Event(EVENTO_NAVEGAR));
+      });
     }
     if (!ancla) { window.scrollTo(0, 0); return; }
     window.setTimeout(() => document.getElementById(ancla)?.scrollIntoView({ block: 'start' }), 60);

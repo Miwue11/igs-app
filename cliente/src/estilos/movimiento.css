@@ -1,0 +1,88 @@
+/* Movimiento de la web: transiciones entre páginas, apariciones al hacer scroll y efectos propios del gradeo.
+   Todo es mejora progresiva: sin soporte o con «reducir movimiento» la página se ve igual, solo que quieta. */
+
+/* ---------- Transición entre páginas (View Transitions API) ---------- */
+/* La cabecera no se mueve: solo cambia el contenido */
+.cabecera { view-transition-name: cabecera; }
+.barra-demo { view-transition-name: barra-demo; }
+::view-transition-old(root) { animation: salir-pagina 140ms var(--ease-out) both; }
+::view-transition-new(root) { animation: entrar-pagina 280ms var(--ease-out) both; }
+@keyframes salir-pagina { to { opacity: 0; } }
+@keyframes entrar-pagina { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Brillo del plástico ---------- */
+/* Un reflejo diagonal cruza el slab una vez al cargar y otra cada vez que pasas por encima.
+   La foto hace de máscara para que el brillo se quede dentro del plástico. */
+.losa-foto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, .55) 47%, rgba(255, 255, 255, .15) 53%, transparent 60%);
+  background-size: 250% 100%; background-position: 120% 0; background-repeat: no-repeat;
+  -webkit-mask: var(--mascara) center / 100% 100% no-repeat; mask: var(--mascara) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+}
+.portada .losa-foto::after { animation: reflejo 1400ms var(--ease-in-out) 700ms both; }
+.portada .losa-foto-trasera::after { animation-delay: 820ms; }
+/* Otro nombre de animación para que el paso del ratón la reinicie aunque ya se viera al cargar */
+.portada .losa-foto:hover::after { animation: reflejo-repite 1100ms var(--ease-in-out) both; }
+@keyframes reflejo { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+@keyframes reflejo-repite { from { background-position: 120% 0; } to { background-position: -40% 0; } }
+
+/* Las etiquetas de la escala reaccionan igual: suben 2 px y las cruza el reflejo */
+.escala-etiquetas .etiqueta-igs { position: relative; transition: transform var(--t-media) var(--ease-out); }
+.escala-etiquetas .etiqueta-igs::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 48%, transparent 60%);
+  background-size: 250% 100%; background-position: 120% 0; background-repeat: no-repeat;
+}
+.escala-etiquetas figure:hover .etiqueta-igs { transform: translateY(-2px); }
+.escala-etiquetas figure:hover .etiqueta-igs::after { animation: reflejo 900ms var(--ease-in-out) both; }
+
+/* ---------- Verificación ---------- */
+/* El escudo del certificado verificado dibuja su marca de visto al aparecer */
+.aviso--ok { animation: entrar-aviso 320ms var(--ease-out) both; }
+.aviso--ok svg path:last-child { stroke-dasharray: 12; stroke-dashoffset: 12; animation: trazar 420ms var(--ease-out) 240ms forwards; }
+@keyframes entrar-aviso { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+/* El total de la calculadora destella al cambiar */
+.cifra-cambia { animation: cifra 360ms var(--ease-out); }
+@keyframes cifra { from { opacity: .35; transform: translateY(4px); } }
+
+/* Copiar enlace: el visto entra con un pequeño salto, nunca desde cero */
+.boton-copiar--copiado { border-color: var(--verde); color: var(--verde); }
+.boton-copiar--copiado svg { animation: aparecer-visto 220ms var(--ease-out); }
+@keyframes aparecer-visto { from { opacity: 0; transform: scale(.6); } }
+
+/* ---------- Flechas que empujan ---------- */
+.boton-flecha svg, .enlace-flecha svg { transition: transform var(--t-media) var(--ease-out); }
+.boton-flecha:hover svg, .enlace-flecha:hover svg { transform: translateX(4px); }
+.enlace-flecha { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; }
+.enlace-flecha:hover { text-decoration: underline; }
+
+/* ---------- Scroll (solo donde el navegador lo hace sin JavaScript) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* La cabecera gana sombra al empezar a bajar */
+    .cabecera { animation: cabecera-despegada linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+    @keyframes cabecera-despegada { from { box-shadow: none; } to { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6); } }
+
+    /* Los slabs de la portada se quedan un poco atrás al bajar (paralaje suave) */
+    .portada-visual { animation: paralaje linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes paralaje { to { transform: translateY(60px); } }
+
+    /* Los bloques aparecen al entrar en pantalla, una vez y sin rebotes */
+    .seccion-titulo, .paso, .escala-etiquetas figure, .precios > *, .preguntas-lista > *, .llamada, .franja-confianza li {
+      animation: revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+    @keyframes revelar { from { opacity: 0; transform: translateY(24px); } }
+
+    /* La línea de tiempo de «Cómo funciona» se llena de dorado a medida que bajas */
+    .paso::after {
+      content: ""; position: absolute; top: 21px; left: 52px; right: -24px; height: 2px; background: var(--dorado);
+      transform-origin: left; animation: llenar-linea linear both; animation-timeline: view(); animation-range: entry 80% cover 55%;
+    }
+    .paso::before { background: var(--gris-borde); }
+    .paso:last-child::after { display: none; }
+    @keyframes llenar-linea { from { transform: scaleX(0); } }
+  }
+}
