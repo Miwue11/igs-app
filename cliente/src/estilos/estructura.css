@@ -32,6 +32,7 @@
 
 .pie { background: var(--azul); color: var(--gris-claro); padding: 64px 0 28px; font-size: 14px; }
 .pie a { color: var(--gris-claro); text-decoration: none; }
+.pie .marca { color: var(--blanco); }
 .pie a:hover { color: var(--blanco); text-decoration: underline; }
 .pie-columnas { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; padding-bottom: 32px; }
 .pie-marca { display: flex; flex-direction: column; gap: 14px; max-width: 320px; line-height: 1.55; }

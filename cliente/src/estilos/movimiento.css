@@ -71,3 +71,8 @@
     @keyframes llenar-linea { from { transform: scaleX(0); } }
   }
 }
+
+.logo-brillo { transform: translateX(-60px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .marca:hover .logo-brillo { transform: translateX(120px); transition: transform 900ms var(--ease-out); }
+}
