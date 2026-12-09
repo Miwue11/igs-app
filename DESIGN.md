@@ -20,6 +20,14 @@ Los valores viven en `cliente/src/estilos/variables.css`. Este documento explica
 Reglas: el azul y el dorado son los principales; el rojo/granate solo en detalles. Ningún
 color de estado (verde, error) se usa como decoración.
 
+## Logotipo
+
+`componentes/ui/LogoIGS.jsx`: el slab inclinado y con grosor hace de I, delante de la G y la S, y
+debajo van las rayas amarilla y roja de la etiqueta. Las letras están convertidas a trazos y toman
+`currentColor`, así que valen sobre azul (blancas) o sobre blanco (azules). Al pasar el ratón el
+reflejo cruza el plástico del slab. `public/logo-igs.svg` es la misma pieza en archivo, con letras
+azules, y `public/favicon-igs.svg` es solo el slab, para la pestaña del navegador.
+
 ## Tipografía
 
 - **Archivo** (variable, ejes de peso y anchura). Los titulares usan la misma familia más ancha

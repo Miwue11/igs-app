@@ -32,7 +32,7 @@
 
   /* Cabecera: logo y acceso arriba, menú en una fila debajo */
   .cabecera .contenedor { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
-  .marca img { width: 38px; height: 45px; }
+  .marca .logo-igs { width: 82px; height: 48px; }
   .cabecera .boton { min-height: 40px; padding: 0 16px; }
   .sesion { order: 2; gap: 12px; }
   .cabecera .contenedor > .boton { order: 2; }

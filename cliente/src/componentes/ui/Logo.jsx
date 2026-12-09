@@ -1,13 +1,13 @@
 import { Enlace } from '../../enrutador/Enlace.jsx';
 import { RUTAS } from '../../constantes/rutas.js';
+import { LogoIGS } from './LogoIGS.jsx';
 
-/** Logo + nombre. `subtitulo` sustituye a "Iberian Grading Services" (p. ej. en el panel). */
-export function Logo({ titulo = 'IGS', subtitulo = 'Iberian Grading Services', pequeno }) {
-  const tam = pequeno ? { width: 40, height: 48 } : { width: 44, height: 52 };
+/** Logotipo que lleva al inicio. Con `titulo` añade un texto al lado (p. ej. en el panel interno). */
+export function Logo({ titulo, subtitulo, pequeno }) {
   return (
-    <Enlace href={RUTAS.INICIO} className="marca">
-      <img src={`${import.meta.env.BASE_URL}logo-igs.svg`} alt="" {...tam} />
-      <span className="marca-texto"><strong>{titulo}</strong><span>{subtitulo}</span></span>
+    <Enlace href={RUTAS.INICIO} className="marca" aria-label={titulo ? undefined : 'IGS, Iberian Grading Services: ir al inicio'}>
+      <LogoIGS alto={pequeno ? 40 : 56} titulo="IGS" />
+      {titulo && <span className="marca-texto"><strong>{titulo}</strong>{subtitulo && <span>{subtitulo}</span>}</span>}
     </Enlace>
   );
 }
