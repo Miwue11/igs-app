@@ -11,6 +11,7 @@
   .calculadora { grid-template-columns: 1fr; }
   .calculadora-resultado { grid-column: auto; grid-row: auto; }
   .barra-lateral { flex-basis: 100%; gap: 14px; }
+  .barra-lateral .marca { flex-direction: row; align-items: center; gap: 12px; }
   .menu-lateral { flex-direction: row; flex-wrap: wrap; }
   .barra-lateral-pie { margin-top: 0; flex-direction: row; gap: 16px; }
   .pie-columnas { grid-template-columns: 1fr 1fr 1fr; }
